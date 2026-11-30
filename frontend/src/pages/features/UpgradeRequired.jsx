@@ -98,7 +98,7 @@ export default function UpgradeRequired() {
 
               {/* Primary — See Plans (violet gradient) */}
               <button
-                onClick={() => navigate("https://www.mysterymintai.live/upgrades")}
+                onClick={() => navigate("https://www.aipartyproduct.live/upgrades")}
                 className="flex-1 h-[44px] rounded-[10px] text-[13px] font-bold text-white flex items-center justify-center gap-2 transition-all hover:-translate-y-[1px]"
                 style={{
                   background: C.goldGradient,
