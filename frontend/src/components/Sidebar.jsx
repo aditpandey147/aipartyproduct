@@ -28,6 +28,7 @@ import {
   Briefcase,
   Package,
   Layers,   
+  ShoppingBag,
 } from "lucide-react";
 
 // ================================================================
@@ -170,6 +171,12 @@ const Sidebar = () => {
       path: "/party-kit-builder",
       label: "Party Kit Builder",
       icon: Gift,
+      show: true,
+    },
+    {
+      path: "/publishing-hub",
+      label: "Publishing Hub",
+      icon: ShoppingBag,
       show: true,
     },
     {
