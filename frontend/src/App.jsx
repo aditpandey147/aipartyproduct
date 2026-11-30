@@ -25,6 +25,10 @@ import ProductIdeas from "./pages/ProductIdeas";
 import PartyKitBuilder from "./pages/PartyKitBuilder";
 import AISalesKit from "./pages/AISalesKit";
 import MyCreations from "./pages/MyCreations";
+import PublishingHub from "./pages/Publishinghub";
+
+
+//OTO
 import Unlimited from "./pages/otos/Unlimited";
 import PremiumDesignStudio from "./pages/otos/PremiumDesignStudio";
 import AIPartyBusinessStudio from "./pages/otos/AIPartyBusinessStudio";
@@ -65,6 +69,7 @@ const Layout = ({ children }) => {
     "/product-ideas",
     "/party-kit-builder",
     "/ai-sales-kit",
+    "/publishing-hub",
     "/my-creations",
     "/unlimited",
     "/premium-design-studio",
@@ -177,6 +182,15 @@ function App() {
               element={
                 <PrivateRoute>
                   <PartyKitBuilder />
+                </PrivateRoute>
+              }
+            />
+
+            <Route
+              path="/publishing-hub"
+              element={
+                <PrivateRoute>
+                  <PublishingHub />
                 </PrivateRoute>
               }
             />
