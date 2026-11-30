@@ -98,7 +98,13 @@ export default function UpgradeRequired() {
 
               {/* Primary — See Plans (violet gradient) */}
               <button
-                onClick={() => navigate("https://www.aipartyproduct.live/upgrades")}
+                onClick={() =>
+                  window.open(
+                    "https://www.aipartyproduct.live/upgrades",
+                    "_blank",
+                    "noopener,noreferrer",
+                  )
+                }
                 className="flex-1 h-[44px] rounded-[10px] text-[13px] font-bold text-white flex items-center justify-center gap-2 transition-all hover:-translate-y-[1px]"
                 style={{
                   background: C.goldGradient,
