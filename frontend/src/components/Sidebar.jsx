@@ -240,7 +240,7 @@ const Sidebar = () => {
       show: true,
       target: "_blank",
       external: true,
-      href: "https://www.podcastai.live/upgrades",
+      href: "https://www.aipartyproduct.live/upgrades",
     },
     {
       path: "/support",
