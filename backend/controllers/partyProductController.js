@@ -78,9 +78,7 @@ function getAspectRatio(ratio) {
 // ============================================================
 
 async function getNextDemoImage() {
-  const collection = mongoose.connection.collection(
-    DEMO_COUNTER_COLLECTION
-  );
+  const collection = mongoose.connection.collection(DEMO_COUNTER_COLLECTION);
 
   const result = await collection.findOneAndUpdate(
     { _id: "global_party_product_demo" },
@@ -90,7 +88,7 @@ async function getNextDemoImage() {
     {
       upsert: true,
       returnDocument: "after",
-    }
+    },
   );
 
   // Supports MongoDB driver return formats.
@@ -117,11 +115,7 @@ async function getNextDemoImage() {
 async function getDemoImageInfo(image) {
   const filename = path.basename(image.filename);
 
-  const absolutePath = path.join(
-    PUBLIC_DIR,
-    "demo",
-    filename
-  );
+  const absolutePath = path.join(PUBLIC_DIR, "demo", filename);
 
   const stat = await fs.stat(absolutePath);
 
@@ -182,11 +176,7 @@ exports.generate = async (req, res) => {
       });
     }
 
-    if (
-      !formData ||
-      typeof formData !== "object" ||
-      Array.isArray(formData)
-    ) {
+    if (!formData || typeof formData !== "object" || Array.isArray(formData)) {
       return res.status(400).json({
         success: false,
         message: "Invalid form data",
@@ -203,13 +193,8 @@ exports.generate = async (req, res) => {
 
     const imageInfo = await getDemoImageInfo(demoImage);
 
-    console.log(
-      `DEMO REQUEST #${demoImage.requestCount}`
-    );
+    await new Promise((resolve) => setTimeout(resolve, 5000));
 
-    console.log(
-      `Returning demo image: ${imageInfo.url}`
-    );
 
     // --------------------------------------------------------
     // PRODUCT SETTINGS
@@ -257,10 +242,7 @@ exports.generate = async (req, res) => {
       aiPrompt: "DEMO MODE - NO AI GENERATION",
     });
 
-    console.log(
-      "Demo product saved in MongoDB:",
-      record._id
-    );
+    console.log("Demo product saved in MongoDB:", record._id);
 
     // --------------------------------------------------------
     // RETURN EXISTING FRONTEND RESPONSE FORMAT
@@ -289,12 +271,8 @@ exports.generate = async (req, res) => {
         durationMs: Date.now() - startedAt,
       },
     });
-
   } catch (error) {
-    console.error(
-      "Demo Party Product Generation Error:",
-      error
-    );
+    console.error("Demo Party Product Generation Error:", error);
 
     return res.status(500).json({
       success: false,
@@ -330,12 +308,8 @@ exports.listMine = async (req, res) => {
       success: true,
       data: items,
     });
-
   } catch (error) {
-    console.error(
-      "List Party Products Error:",
-      error
-    );
+    console.error("List Party Products Error:", error);
 
     return res.status(500).json({
       success: false,
@@ -376,12 +350,8 @@ exports.getOne = async (req, res) => {
       success: true,
       data: item,
     });
-
   } catch (error) {
-    console.error(
-      "Get Party Product Error:",
-      error
-    );
+    console.error("Get Party Product Error:", error);
 
     return res.status(500).json({
       success: false,
@@ -430,12 +400,8 @@ exports.remove = async (req, res) => {
       success: true,
       message: "Party product deleted successfully",
     });
-
   } catch (error) {
-    console.error(
-      "Delete Party Product Error:",
-      error
-    );
+    console.error("Delete Party Product Error:", error);
 
     return res.status(500).json({
       success: false,
@@ -460,22 +426,19 @@ exports.getStats = async (req, res) => {
       });
     }
 
-    const [totalProducts, aiGenerations] =
-      await Promise.all([
-        PartyProduct.countDocuments({ userId }),
+    const [totalProducts, aiGenerations] = await Promise.all([
+      PartyProduct.countDocuments({ userId }),
 
-        PartyProduct.countDocuments({
-          userId,
-          status: "completed",
-        }),
-      ]);
+      PartyProduct.countDocuments({
+        userId,
+        status: "completed",
+      }),
+    ]);
 
     const agg = await PartyProduct.aggregate([
       {
         $match: {
-          userId: new mongoose.Types.ObjectId(
-            String(userId)
-          ),
+          userId: new mongoose.Types.ObjectId(String(userId)),
         },
       },
       {
@@ -507,14 +470,11 @@ exports.getStats = async (req, res) => {
 
         aiGenerations,
 
-        totalDownloads:
-          aggData.totalDownloads || 0,
+        totalDownloads: aggData.totalDownloads || 0,
 
-        favorites:
-          aggData.favorites || 0,
+        favorites: aggData.favorites || 0,
       },
     });
-
   } catch (error) {
     console.error("getStats error:", error);
 
