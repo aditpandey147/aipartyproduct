@@ -222,19 +222,31 @@ const Login = () => {
           </p>
           <div className="mt-4 flex flex-wrap gap-2 sm:gap-3">
             <span className="pp-pill text-[12px] sm:text-[14px]">
-              <Gamepad2 className="pp-accent h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2} />
+              <Gamepad2
+                className="pp-accent h-5 w-5 sm:h-6 sm:w-6"
+                strokeWidth={2}
+              />
               Party Games
             </span>
             <span className="pp-pill text-[12px] sm:text-[14px]">
-              <FileText className="h-5 w-5 text-fuchsia-500 sm:h-6 sm:w-6" strokeWidth={2} />
+              <FileText
+                className="h-5 w-5 text-fuchsia-500 sm:h-6 sm:w-6"
+                strokeWidth={2}
+              />
               Printables
             </span>
             <span className="pp-pill text-[12px] sm:text-[14px]">
-              <Gift className="h-5 w-5 text-pink-500 sm:h-6 sm:w-6" strokeWidth={2} />
+              <Gift
+                className="h-5 w-5 text-pink-500 sm:h-6 sm:w-6"
+                strokeWidth={2}
+              />
               Party Kits
             </span>
             <span className="pp-pill text-[12px] sm:text-[14px]">
-              <ShoppingCart className="pp-accent h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2} />
+              <ShoppingCart
+                className="pp-accent h-5 w-5 sm:h-6 sm:w-6"
+                strokeWidth={2}
+              />
               Sell Online
             </span>
           </div>
@@ -277,7 +289,10 @@ const Login = () => {
           )}
 
           <form onSubmit={handleSubmit} autoComplete="on" className="mt-5">
-            <label htmlFor="m-email" className="mb-1.5 block text-[14px] font-bold text-[#33265e]">
+            <label
+              htmlFor="m-email"
+              className="mb-1.5 block text-[14px] font-bold text-[#33265e]"
+            >
               Email Address
             </label>
             <div className="relative">
@@ -299,7 +314,10 @@ const Login = () => {
               />
             </div>
 
-            <label htmlFor="m-password" className="mb-1.5 mt-3.5 block text-[14px] font-bold text-[#33265e]">
+            <label
+              htmlFor="m-password"
+              className="mb-1.5 mt-3.5 block text-[14px] font-bold text-[#33265e]"
+            >
               Password
             </label>
             <div className="relative">
@@ -358,9 +376,26 @@ const Login = () => {
             >
               {loading ? (
                 <>
-                  <svg className="animate-spin" width="18" height="18" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" opacity="0.25" />
-                    <path fill="currentColor" opacity="0.75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  <svg
+                    className="animate-spin"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                      fill="none"
+                      opacity="0.25"
+                    />
+                    <path
+                      fill="currentColor"
+                      opacity="0.75"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                    />
                   </svg>
                   Logging in...
                 </>
@@ -372,10 +407,13 @@ const Login = () => {
             </button>
           </form>
 
-          <p className="mt-4 text-center text-[13px] font-semibold text-[#585184] sm:text-[14px]">
-            Don’t have an account?{" "}
-            <Link to="/signup" className="ml-1 text-[14px] font-extrabold text-[#7d00ef] hover:underline sm:text-[16px]">
-              Sign Up
+          <p className="mt-5 text-center text-[14px] font-semibold text-[#585184]">
+            Need Support?{" "}
+            <Link
+              to="/support"
+              className="ml-1 text-[16px] font-extrabold text-[#7d00ef] hover:underline"
+            >
+              Contact
             </Link>
           </p>
         </section>
@@ -417,7 +455,10 @@ const Login = () => {
                 Party Games
               </span>
               <span className="pp-pill text-[14px]">
-                <FileText className="h-6 w-6 text-fuchsia-500" strokeWidth={2} />
+                <FileText
+                  className="h-6 w-6 text-fuchsia-500"
+                  strokeWidth={2}
+                />
                 Printables
               </span>
               <span className="pp-pill text-[14px]">
@@ -472,7 +513,10 @@ const Login = () => {
           )}
 
           <form onSubmit={handleSubmit} autoComplete="on" className="mt-6">
-            <label htmlFor="d-email" className="mb-1.5 block text-[15px] font-bold text-[#33265e]">
+            <label
+              htmlFor="d-email"
+              className="mb-1.5 block text-[15px] font-bold text-[#33265e]"
+            >
               Email Address
             </label>
             <div className="relative">
@@ -494,7 +538,10 @@ const Login = () => {
               />
             </div>
 
-            <label htmlFor="d-password" className="mb-1.5 mt-4 block text-[15px] font-bold text-[#33265e]">
+            <label
+              htmlFor="d-password"
+              className="mb-1.5 mt-4 block text-[15px] font-bold text-[#33265e]"
+            >
               Password
             </label>
             <div className="relative">
@@ -538,7 +585,10 @@ const Login = () => {
                 />
                 Remember me
               </label>
-              <Link to="/forgot-password" className="text-[14px] font-bold text-[#7800ef] hover:underline">
+              <Link
+                to="/forgot-password"
+                className="text-[14px] font-bold text-[#7800ef] hover:underline"
+              >
                 Forgot password?
               </Link>
             </div>
@@ -550,15 +600,33 @@ const Login = () => {
             >
               {loading ? (
                 <>
-                  <svg className="animate-spin" width="20" height="20" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" opacity="0.25" />
-                    <path fill="currentColor" opacity="0.75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  <svg
+                    className="animate-spin"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                      fill="none"
+                      opacity="0.25"
+                    />
+                    <path
+                      fill="currentColor"
+                      opacity="0.75"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                    />
                   </svg>
                   Logging in...
                 </>
               ) : (
                 <>
-                  Log In <ArrowRight className="h-[22px] w-[22px]" strokeWidth={2.2} />
+                  Log In{" "}
+                  <ArrowRight className="h-[22px] w-[22px]" strokeWidth={2.2} />
                 </>
               )}
             </button>
@@ -566,7 +634,10 @@ const Login = () => {
 
           <p className="mt-5 text-center text-[14px] font-semibold text-[#585184]">
             Need Support?{" "}
-            <Link to="/support" className="ml-1 text-[16px] font-extrabold text-[#7d00ef] hover:underline">
+            <Link
+              to="/support"
+              className="ml-1 text-[16px] font-extrabold text-[#7d00ef] hover:underline"
+            >
               Contact
             </Link>
           </p>
