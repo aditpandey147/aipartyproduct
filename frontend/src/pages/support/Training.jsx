@@ -1,6 +1,5 @@
 // frontend/src/pages/support/Training.jsx
 import React, { useState, useRef, useEffect } from "react";
-import { useAuth } from "../../context/AuthContext";
 import Sidebar from "../../components/Sidebar";
 import Navbar from "../../components/Navbar";
 import videoThumbnail from "../../assets/video-thumbnail.jpg";
@@ -25,24 +24,23 @@ import {
 // 🎨 THEME
 // ================================================================
 const C = {
-  mainBg: "#000C16",
-  card: "#031520",
-  cardSecondary: "#0C1926",
-  input: "#000611",
-  gold: "#F6C55D",
-  goldHover: "#FFD36D",
-  darkGold: "#B77B32",
-  cyan: "#00D4D9",
-  heading: "#F5F5F3",
-  secondary: "#AAB3B9",
-  muted: "#707F88",
-  border: "#29414C",
+  mainBg: "#F7F3FF",
+  card: "#FFFFFF",
+  cardSecondary: "#F3EAFF",
+  input: "#FFFFFF",
+  gold: "#8E15E5",
+  goldHover: "#CB0A91",
+  darkGold: "#4E118C",
+  cyan: "#CB0A91",
+  heading: "#4E118C",
+  secondary: "#584985",
+  muted: "#81758F",
+  border: "#E7DAF5",
   goldGradient:
-    "linear-gradient(135deg, #FFD36D 0%, #F6C55D 50%, #B77B32 100%)",
+    "linear-gradient(110deg, #D634EF 0%, #8E15E5 50%, #4D00AF 100%)",
 };
 
 const Training = () => {
-  const { user } = useAuth();
   const [expandedFaq, setExpandedFaq] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -52,232 +50,195 @@ const Training = () => {
   const faqContainerRef = useRef(null);
 
   // Demo Video Configuration
-  const VIDEO_ID = "YOUR_VIDEO_ID"; // Replace with your YouTube video ID
+  const VIDEO_ID = import.meta.env.VITE_TRAINING_VIDEO_ID || "YOUR_VIDEO_ID"; // Set your YouTube video ID
   const videoUrl = `https://www.youtube.com/embed/${VIDEO_ID}`;
 
   // ================================================================
-  // FAQ DATA — MysteryMint AI specific
+  // FAQ DATA — AI Party Product Factory
   // ================================================================
   const faqs = [
-    // ============ Getting Started (5) ============
     {
-      id: 1,
-      category: "Getting Started",
-      question: "What is MysteryMint AI and how does it work?",
-      answer:
-        "MysteryMint AI is an AI-powered platform that creates complete, ready-to-play mystery games in minutes. Enter your title, genre, and setting — our AI generates the story, suspects, clues, evidence documents, puzzles, timeline, and a full Game Master solution. Everything exports as a professional PDF kit you can print and play.",
-      icon: "🎭",
+      "id": 1,
+      "category": "Getting Started",
+      "question": "What is AI Party Product Factory?",
+      "answer": "AI Party Product Factory is an AI-powered platform for creating digital party invitations, decorations, games, favor products, planning kits, table printables and photo booth kits. Choose a product, customize your details, generate your design and download it.",
+      "icon": "🎉"
     },
     {
-      id: 2,
-      category: "Getting Started",
-      question: "How do I create my first mystery?",
-      answer:
-        "Go to your dashboard → click 'Create New Mystery' → fill in the title, genre, setting, difficulty, player count and duration → optionally pick a template or write a story idea → click 'Generate My Mystery'. The pipeline runs through 9 stages over 2-4 minutes, then your complete mystery is ready to preview and download.",
-      icon: "➕",
+      "id": 2,
+      "category": "Getting Started",
+      "question": "How do I create my first party product?",
+      "answer": "Open your Dashboard and click Quick Create, or visit Party Product Studio. Choose a category and product type, complete the customization form, select your design settings and click Generate. Review your result before downloading.",
+      "icon": "🚀"
     },
     {
-      id: 3,
-      category: "Getting Started",
-      question: "How long does mystery generation take?",
-      answer:
-        "A complete mystery takes 2-4 minutes to generate. This includes the hidden blueprint, story, characters, clues, evidence documents, puzzles, timelines, solution guide, and AI-generated images (cover, portraits, scenes). You can track live progress on the My Mysteries page while it runs in the background.",
-      icon: "⏱️",
+      "id": 3,
+      "category": "Getting Started",
+      "question": "Do I need graphic design experience?",
+      "answer": "No. The platform provides templates and guided customization forms to help beginners create party products. You should always review the finished design before printing or publishing it.",
+      "icon": "🎨"
     },
     {
-      id: 4,
-      category: "Getting Started",
-      question: "What genres and settings are supported?",
-      answer:
-        "MysteryMint AI supports Murder Mystery, Detective Mystery, Spy Thriller, Horror Mystery, Sci-Fi Mystery, Historical Mystery, Escape Room adventures and more. Settings are unlimited — Luxury Hotels, Cruise Ships, Victorian Manors, Space Stations, Ancient Tombs, or anything you can imagine.",
-      icon: "📚",
+      "id": 4,
+      "category": "Getting Started",
+      "question": "How long does AI generation take?",
+      "answer": "Generation time depends on the product, AI service availability and current demand. Keep the generation page open until your result is ready.",
+      "icon": "⏱️"
     },
     {
-      id: 5,
-      category: "Getting Started",
-      question: "Can I edit or regenerate my mystery?",
-      answer:
-        "Yes — from the Mystery Detail page you can regenerate any section individually (Story, Suspects, Clues, Puzzles, Solution) without redoing the whole mystery. You can also delete any mystery and generate a fresh one with new parameters.",
-      icon: "🔄",
-    },
-
-    // ============ Mystery Creation (6) ============
-    {
-      id: 6,
-      category: "Mystery Creation",
-      question: "What's included in a complete mystery kit?",
-      answer:
-        "Every mystery includes: a full Story PDF with chapters, Suspect Cards with detailed character dossiers and portraits, Clues & Evidence PDF, Puzzle Sheets with printable answer space, Timeline, Solution Guide for the Game Master, and Player Instructions. The complete kit downloads as a single ZIP file.",
-      icon: "📦",
+      "id": 5,
+      "category": "Getting Started",
+      "question": "What occasions can I create products for?",
+      "answer": "Create products for birthdays, weddings, baby showers, graduations, Halloween, Thanksgiving, Christmas, New Year, and other celebrations. Available options depend on the selected product type.",
+      "icon": "🎈"
     },
     {
-      id: 7,
-      category: "Mystery Creation",
-      question: "How are mystery images generated?",
-      answer:
-        "Every mystery gets AI-generated visuals: a cinematic cover image, portraits for each suspect, and crime scene illustrations for key locations. All images are generated through Replicate and saved locally to your kit — they're included in the ZIP download and in the individual section PDFs.",
-      icon: "🎨",
+      "id": 6,
+      "category": "Product Creation",
+      "question": "What types of party products can I create?",
+      "answer": "Choose from seven categories: Party Invitations, Party Decorations, Party Games & Activities, Party Favor Products, Party Planning Kits, Party Table Printables and Party Photo Booth Kits.",
+      "icon": "📦"
     },
     {
-      id: 8,
-      category: "Mystery Creation",
-      question: "How do I download my mystery kit?",
-      answer:
-        "From the Mystery Detail page, click 'Download Complete Kit' — this builds a ZIP containing all 6 PDFs (Story, Suspects, Clues & Evidence, Puzzles, Solution, Instructions) plus all images. You can also view or download individual section PDFs from each tab.",
-      icon: "📥",
+      "id": 7,
+      "category": "Product Creation",
+      "question": "How do I customize my design?",
+      "answer": "Select a product in Party Product Studio and enter its details in the customization form. Depending on the product, you can choose design style, colors, dimensions, theme and personalized text.",
+      "icon": "✨"
     },
     {
-      id: 9,
-      category: "Mystery Creation",
-      question: "Can I generate multiple mysteries at once?",
-      answer:
-        "Yes! Each generation runs independently in the background. You can start as many mysteries as your plan allows and track every one from the My Mysteries page — each with its own progress ring, current stage, and status.",
-      icon: "📚",
+      "id": 8,
+      "category": "Product Creation",
+      "question": "Can I create birthday and wedding invitations?",
+      "answer": "Yes. Select Party Invitations and choose your preferred invitation type. Fill in the event details, select your design settings and generate your invitation.",
+      "icon": "💌"
     },
     {
-      id: 10,
-      category: "Mystery Creation",
-      question: "What player counts and durations work best?",
-      answer:
-        "We support 2-4, 4-8, and 8-12 player counts. Durations range from 30 minutes (quick party games) up to 120+ minutes (elaborate dinner mysteries). The AI adjusts the number of suspects, clue complexity, and puzzle difficulty based on your selected player count and duration.",
-      icon: "⏳",
+      "id": 9,
+      "category": "Product Creation",
+      "question": "Can I create games and wedding checklists?",
+      "answer": "Yes. Explore Party Games & Activities for bingo, trivia and scavenger hunts, or Party Planning Kits for event planning resources and checklists.",
+      "icon": "🎲"
     },
     {
-      id: 11,
-      category: "Mystery Creation",
-      question: "Can I use templates to speed things up?",
-      answer:
-        "Yes — browse the Templates page to pick from ready-made mystery concepts across all genres. Each template prefills title, genre, setting, difficulty, players, duration, and even a story seed. Click any template card to jump straight into Create Mystery with everything prefilled.",
-      icon: "⚡",
-    },
-
-    // ============ Studios & Tools (5) ============
-    {
-      id: 12,
-      category: "Studios & Tools",
-      question: "What is the Character Studio?",
-      answer:
-        "Character Studio generates deeply detailed suspects — name, age, role, occupation, personality, background, motive, alibi, public and private information, and a cinematic AI portrait. Characters are saved to your library and can be reused across any mystery.",
-      icon: "👥",
+      "id": 10,
+      "category": "Product Creation",
+      "question": "What download formats are available?",
+      "answer": "Products can be exported as images or PDFs depending on the selected product type. Check the available format in the studio and preview your result before downloading.",
+      "icon": "📄"
     },
     {
-      id: 13,
-      category: "Studios & Tools",
-      question: "What is the Clue & Evidence Studio?",
-      answer:
-        "Clue & Evidence Studio creates individual clues and evidence documents with cinematic AI visuals. Generate clues by type (Physical, Testimony, Document, Observation, Forensic), importance level (Critical / Major / Minor), and red-herring toggle. Evidence includes letters, diaries, reports, and photos — all with editable body copy.",
-      icon: "🔍",
+      "id": 11,
+      "category": "Product Creation",
+      "question": "Can I create another version of a product?",
+      "answer": "Yes. Return to the studio, adjust your customization details and generate another version, subject to your available AI credits and plan limits.",
+      "icon": "🔄"
     },
     {
-      id: 14,
-      category: "Studios & Tools",
-      question: "What is the AI Puzzle Studio?",
-      answer:
-        "AI Puzzle Studio generates 8 puzzle types — Cipher, Riddle, Logic, Deduction, Pattern, Timeline, Relationship, and Math. Each puzzle comes with a question, structured puzzle data, an answer, an explanation, and 3 hints. Difficulty is Easy / Medium / Hard. Perfect for inserting puzzles into existing mysteries.",
-      icon: "🧩",
+      "id": 12,
+      "category": "Studios & Tools",
+      "question": "How does the Product Ideas Finder work?",
+      "answer": "Enter a topic such as Birthday Party and click Find to explore AI-suggested, market-focused product ideas. These suggestions are not guaranteed sales figures or verified marketplace demand. Click Generate with AI to start creating a suggested product.",
+      "icon": "💡"
     },
     {
-      id: 15,
-      category: "Studios & Tools",
-      question: "What is the Escape Room AI?",
-      answer:
-        "Escape Room AI designs complete escape-room experiences: 4-6 interconnected puzzles, room descriptions, a final exit lock with combination, cinematic room visuals, per-puzzle hints, and a full solution walkthrough with GM notes. Choose from 9 themes (Haunted Library, Cyber Heist, Victorian Asylum, Pirate Shipwreck, and more).",
-      icon: "🚪",
+      "id": 13,
+      "category": "Studios & Tools",
+      "question": "How do I use Trending Templates?",
+      "answer": "Browse the Trending Templates on your Dashboard and select a design you like. Use its available preset details to get started, then customize the product for your occasion.",
+      "icon": "⚡"
     },
     {
-      id: 16,
-      category: "Studios & Tools",
-      question: "What are the Sales Kit and Party Planner?",
-      answer:
-        "The Sales Kit generates platform-optimized marketing copy for 10 platforms (Etsy, Gumroad, Amazon KDP, Fiverr, Pinterest, TikTok, Instagram, Facebook, LinkedIn, Blog) — titles, descriptions, tags, hashtags, and prices per platform. The Party Planner builds a complete host's runbook: invitations, prep timeline, character assignments, food & drink, décor, icebreakers, and GM cue cards.",
-      icon: "🎉",
-    },
-
-    // ============ DFY Packs (3) ============
-    {
-      id: 17,
-      category: "DFY Mystery Packs",
-      question: "What are DFY Mystery Packs?",
-      answer:
-        "DFY (Done-For-You) Mystery Packs are pre-built, ready-to-play mystery games. Each pack includes a complete kit — story, suspect cards, clues, evidence, puzzles, and solution — delivered as a print-ready ZIP. No AI generation needed — just download, print, and play instantly.",
-      icon: "📦",
+      "id": 14,
+      "category": "Studios & Tools",
+      "question": "What is the Party Kit Builder?",
+      "answer": "Select products you have already created, enter a name for your party kit and click Generate Kit to package the selected files into a downloadable bundle. Access depends on your plan.",
+      "icon": "🎁"
     },
     {
-      id: 18,
-      category: "DFY Mystery Packs",
-      question: "How many DFY packs are available?",
-      answer:
-        "We currently offer 10 DFY packs spanning multiple genres: Victorian Manor, Museum Heist, Luxury Train, Remote Lighthouse, Space Station, Clockmaker's Workshop, Egyptian Tomb, Masquerade Ball, Radio Station, and Restaurant Kitchen. Each pack varies in difficulty (Easy / Medium / Hard) and supports 4-8 players.",
-      icon: "📚",
+      "id": 15,
+      "category": "Studios & Tools",
+      "question": "What is the AI Sales Kit?",
+      "answer": "The AI Sales Kit helps eligible users prepare product listing titles, descriptions, tags and other selling resources. Review all generated content before using it in your store.",
+      "icon": "🛒"
     },
     {
-      id: 19,
-      category: "DFY Mystery Packs",
-      question: "Can I sell or resell DFY packs?",
-      answer:
-        "Yes! DFY packs are royalty-free and can be used commercially. With the RESELLER plan you can rebrand and resell them under your own business — perfect for party planners, event hosts, escape room owners, and digital product sellers.",
-      icon: "💼",
-    },
-
-    // ============ Plans & Pricing (4) ============
-    {
-      id: 20,
-      category: "Plans & Pricing",
-      question: "What plans are available?",
-      answer:
-        "We offer: FE Front-End ($12), FE + TURBO ($27), Unlimited Silver ($47), Unlimited Gold ($69), Mystery Creator Pro ($37), Viral Shorts AI ($49), Mystery Growth Studio ($67), AI Mystery Branding Suite ($47), DFY Mystery Pack Silver ($97), DFY Mystery Pack Gold ($129), AI Ranker ($69), Agency ($197), and RESELLER ($249).",
-      icon: "💎",
+      "id": 16,
+      "category": "Studios & Tools",
+      "question": "What is the Publishing Hub?",
+      "answer": "The Publishing Hub provides guidance for preparing and listing digital products on marketplaces such as Etsy, Gumroad and Payhip. You are responsible for creating your listings and following each marketplace’s requirements.",
+      "icon": "🌐"
     },
     {
-      id: 21,
-      category: "Plans & Pricing",
-      question: "Can I upgrade my plan later?",
-      answer:
-        "Yes — upgrades are instant. Buy a higher tier anytime and you immediately unlock all new features. All your existing mysteries, characters, clues, and DFY pack downloads stay exactly where they are.",
-      icon: "⬆️",
+      "id": 17,
+      "category": "DFY Party Products",
+      "question": "What are DFY Party Products?",
+      "answer": "Done-for-you party products are pre-designed digital assets available through eligible DFY plans. Download the included resources without generating each design from scratch.",
+      "icon": "📦"
     },
     {
-      id: 22,
-      category: "Plans & Pricing",
-      question: "Do you offer refunds?",
-      answer:
-        "Yes — we offer a 30-day money-back guarantee. If you're not satisfied for any reason, contact support within 30 days of purchase for a full refund, no questions asked.",
-      icon: "✅",
+      "id": 18,
+      "category": "DFY Party Products",
+      "question": "Which categories are included in DFY packs?",
+      "answer": "DFY collections may include invitations, decorations, games, favor products, planning kits, table printables and photo booth kits. Check your purchased pack for its exact contents.",
+      "icon": "📚"
     },
     {
-      id: 23,
-      category: "Plans & Pricing",
-      question: "What payment methods do you accept?",
-      answer:
-        "We accept all major credit cards (Visa, Mastercard, American Express), PayPal, and bank transfers through our payment partners JVZoo and LaunchPad.",
-      icon: "💳",
-    },
-
-    // ============ General (3) ============
-    {
-      id: 24,
-      category: "General",
-      question: "How do I contact support?",
-      answer:
-        "Open a support ticket from the Support page in your dashboard, or use live chat for faster responses. Our team replies within 24-48 hours (excluding Sundays). For urgent issues, live chat is the fastest path.",
-      icon: "📧",
+      "id": 19,
+      "category": "DFY Party Products",
+      "question": "Can I sell or rebrand DFY products?",
+      "answer": "Your rights depend on the license included with your purchased pack. Review the commercial-use and reseller terms before selling, modifying or redistributing any included assets.",
+      "icon": "💼"
     },
     {
-      id: 25,
-      category: "General",
-      question: "Can I create unlimited mysteries?",
-      answer:
-        "With Unlimited Silver and Unlimited Gold plans, yes — unlimited mysteries, unlimited studios usage, and unlimited exports. Lower plans have reasonable monthly generation limits that reset each billing cycle.",
-      icon: "♾️",
+      "id": 20,
+      "category": "Plans & Pricing",
+      "question": "What plans are available?",
+      "answer": "The Front-End starts at $12. Optional upgrades include Turbo, Unlimited Silver and Gold, Premium Party Design Studio, AI Party Business Studio, AI Party Bundle Empire, Party Creator Lite Max, AI Party Traffic Max, DFY Silver and Gold, Agency and Reseller licenses. Check your upgrade page for current prices and included features.",
+      "icon": "💎"
     },
     {
-      id: 26,
-      category: "General",
-      question: "How do I change my password?",
-      answer:
-        "Go to Settings → Security → Change Password. Enter your current password and your new password, then click Save. Your initial password is the same as your purchase email — we strongly recommend changing it after first login.",
-      icon: "🔐",
+      "id": 21,
+      "category": "Plans & Pricing",
+      "question": "Can I upgrade my plan later?",
+      "answer": "Visit the available upgrade offers in your account to review additional features and purchase an eligible upgrade. Contact support if your purchased access does not appear.",
+      "icon": "⬆️"
     },
+    {
+      "id": 22,
+      "category": "Plans & Pricing",
+      "question": "Are AI generations unlimited?",
+      "answer": "Generation credits and limits depend on your purchased plan. Unlimited plans are subject to their applicable usage terms. Check your account for available credits and plan details.",
+      "icon": "♾️"
+    },
+    {
+      "id": 23,
+      "category": "Plans & Pricing",
+      "question": "How do I request a refund?",
+      "answer": "Contact support@albinolabs.com with your purchase email and order ID. Refund eligibility is determined by the terms of your purchased offer and payment platform.",
+      "icon": "💳"
+    },
+    {
+      "id": 24,
+      "category": "General",
+      "question": "Can I sell my generated products online?",
+      "answer": "You can prepare eligible generated products for sale on Etsy, Gumroad, Payhip and other platforms, subject to your commercial-use license, marketplace policies and third-party intellectual property rights. Sales are not guaranteed.",
+      "icon": "🛍️"
+    },
+    {
+      "id": 25,
+      "category": "General",
+      "question": "How do I contact support?",
+      "answer": "Visit the Support page in your dashboard or email support@albinolabs.com. Include your purchase email and a clear description of the issue. Never share your password.",
+      "icon": "📧"
+    },
+    {
+      "id": 26,
+      "category": "General",
+      "question": "How do I change or reset my password?",
+      "answer": "Use the password change option in your account settings if available, or follow the password reset option on the login page. Contact support if you cannot access your account.",
+      "icon": "🔐"
+    }
   ];
 
   const categories = ["all", ...new Set(faqs.map((faq) => faq.category))];
@@ -303,21 +264,19 @@ const Training = () => {
   }, {});
 
   useEffect(() => {
-    const handleScroll = () => setShowScrollTop(window.scrollY > 400);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const container = faqContainerRef.current;
+    if (!container) return;
+    const handleScroll = () => setShowScrollTop(container.scrollTop > 400);
+    container.addEventListener("scroll", handleScroll, { passive: true });
+    return () => container.removeEventListener("scroll", handleScroll);
   }, []);
 
   const toggleFaq = (id) => setExpandedFaq(expandedFaq === id ? null : id);
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-  const scrollToCategory = (category) => {
-    const element = document.getElementById(
-      `faq-${category.replace(/\s+/g, "-")}`
-    );
-    if (element)
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
+  const scrollToTop = () => faqContainerRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+  const handlePlayVideo = () => {
+    if (VIDEO_ID === "YOUR_VIDEO_ID") return;
+    setIsVideoPlaying(true);
   };
-  const handlePlayVideo = () => setIsVideoPlaying(true);
 
   return (
     <div
@@ -336,14 +295,14 @@ const Training = () => {
             {/* ===== HEADER ===== */}
             <div className="mb-6">
               <h1
-                className="font-['Playfair_Display',Georgia,serif] text-2xl md:text-3xl font-bold flex items-center gap-3"
+                className="font-sans text-2xl md:text-3xl font-bold flex items-center gap-3"
                 style={{ color: C.heading }}
               >
                 <BookOpen size={28} style={{ color: C.gold }} />
                 Training Center
               </h1>
               <p className="text-sm mt-1" style={{ color: C.secondary }}>
-                Watch our demo video and find answers to common questions
+                Learn how to create, bundle and publish digital party products
               </p>
             </div>
 
@@ -357,7 +316,7 @@ const Training = () => {
                   style={{
                     background: C.card,
                     border: `1px solid ${C.border}`,
-                    boxShadow: "0 4px 20px rgba(0,0,0,.35)",
+                    boxShadow: "0 4px 20px rgba(78,17,140,.08)",
                   }}
                 >
                   <div
@@ -365,19 +324,19 @@ const Training = () => {
                     style={{ background: C.goldGradient }}
                   >
                     <div className="flex items-center gap-2">
-                      <Video size={20} style={{ color: C.mainBg }} />
+                      <Video size={20} style={{ color: "#FFFFFF" }} />
                       <h2
                         className="text-lg font-bold"
-                        style={{ color: C.mainBg }}
+                        style={{ color: "#FFFFFF" }}
                       >
                         Demo Video
                       </h2>
                     </div>
                     <p
                       className="text-sm"
-                      style={{ color: C.mainBg, opacity: 0.75 }}
+                      style={{ color: "#FFFFFF", opacity: 0.75 }}
                     >
-                      Watch this quick demo to get started
+                      Discover how AI Party Product Factory works
                     </p>
                   </div>
 
@@ -408,7 +367,7 @@ const Training = () => {
                             <div className="relative">
                               <div
                                 className="absolute inset-0 rounded-full animate-ping"
-                                style={{ background: "rgba(246,197,93,.35)" }}
+                                style={{ background: "rgba(142,21,229,.35)" }}
                               ></div>
                               <div
                                 className="relative w-20 h-20 md:w-28 md:h-28 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-2xl"
@@ -424,7 +383,7 @@ const Training = () => {
                                 >
                                   <Play
                                     size={28}
-                                    style={{ color: C.mainBg }}
+                                    style={{ color: "#FFFFFF" }}
                                     className="ml-1"
                                   />
                                 </div>
@@ -435,26 +394,26 @@ const Training = () => {
                           <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent">
                             <p
                               className="font-semibold text-sm flex items-center gap-2"
-                              style={{ color: C.heading }}
+                              style={{ color: "#FFFFFF" }}
                             >
-                              <PlayCircle size={16} style={{ color: C.gold }} />
+                              <PlayCircle size={16} style={{ color: "#E8B5FF" }} />
                               Watch Demo Video
                             </p>
                             <p
                               className="text-xs"
-                              style={{ color: C.secondary }}
+                              style={{ color: "#E9DDF8" }}
                             >
-                              Click play to watch the demo • ~5 minutes
+                              {VIDEO_ID === "YOUR_VIDEO_ID" ? "Demo video coming soon" : "Click play to watch the demo"}
                             </p>
                           </div>
 
                           <div
                             className="absolute top-4 right-4 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-2"
                             style={{
-                              background: "rgba(0,12,22,.75)",
+                              background: "rgba(40,12,65,.75)",
                               backdropFilter: "blur(6px)",
                               border: `1px solid rgba(255,255,255,.15)`,
-                              color: C.heading,
+                              color: "#FFFFFF",
                             }}
                           >
                             <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
@@ -481,7 +440,7 @@ const Training = () => {
                   style={{
                     background: C.card,
                     border: `1px solid ${C.border}`,
-                    boxShadow: "0 4px 20px rgba(0,0,0,.35)",
+                    boxShadow: "0 4px 20px rgba(78,17,140,.08)",
                   }}
                 >
                   <div
@@ -489,17 +448,17 @@ const Training = () => {
                     style={{ background: C.goldGradient }}
                   >
                     <div className="flex items-center gap-2">
-                      <HelpCircle size={20} style={{ color: C.mainBg }} />
+                      <HelpCircle size={20} style={{ color: "#FFFFFF" }} />
                       <h2
                         className="text-lg font-bold"
-                        style={{ color: C.mainBg }}
+                        style={{ color: "#FFFFFF" }}
                       >
                         Frequently Asked Questions
                       </h2>
                     </div>
                     <p
                       className="text-sm"
-                      style={{ color: C.mainBg, opacity: 0.75 }}
+                      style={{ color: "#FFFFFF", opacity: 0.75 }}
                     >
                       Find answers to common questions
                     </p>
@@ -526,7 +485,7 @@ const Training = () => {
                         }}
                         onFocus={(e) => {
                           e.currentTarget.style.borderColor = C.gold;
-                          e.currentTarget.style.boxShadow = `0 0 0 3px rgba(246,197,93,.15)`;
+                          e.currentTarget.style.boxShadow = `0 0 0 3px rgba(142,21,229,.15)`;
                         }}
                         onBlur={(e) => {
                           e.currentTarget.style.borderColor = C.border;
@@ -600,13 +559,13 @@ const Training = () => {
                                     className="rounded-xl overflow-hidden transition-all duration-200"
                                     style={{
                                       background: isOpen
-                                        ? "rgba(246,197,93,.08)"
-                                        : "rgba(0,6,17,.6)",
+                                        ? "rgba(142,21,229,.08)"
+                                        : "rgba(247,243,255,.65)",
                                       border: isOpen
                                         ? `1px solid ${C.gold}66`
                                         : `1px solid ${C.border}`,
                                       boxShadow: isOpen
-                                        ? "0 8px 24px rgba(0,0,0,.35)"
+                                        ? "0 8px 24px rgba(78,17,140,.08)"
                                         : "none",
                                     }}
                                   >
@@ -671,7 +630,7 @@ const Training = () => {
                   style={{
                     background: C.card,
                     border: `1px solid ${C.border}`,
-                    boxShadow: "0 4px 20px rgba(0,0,0,.35)",
+                    boxShadow: "0 4px 20px rgba(78,17,140,.08)",
                   }}
                 >
                   <div
@@ -680,7 +639,7 @@ const Training = () => {
                   >
                     <h3
                       className="text-sm font-bold flex items-center gap-2"
-                      style={{ color: C.mainBg }}
+                      style={{ color: "#FFFFFF" }}
                     >
                       <FolderOpen size={16} />
                       Categories
@@ -694,7 +653,7 @@ const Training = () => {
                       style={
                         selectedCategory === "all"
                           ? {
-                              background: "rgba(246,197,93,.15)",
+                              background: "rgba(142,21,229,.15)",
                               color: C.heading,
                               border: `1px solid ${C.gold}66`,
                             }
@@ -726,13 +685,13 @@ const Training = () => {
                           key={category}
                           onClick={() => {
                             setSelectedCategory(category);
-                            scrollToCategory(category);
+                            setExpandedFaq(null);
                           }}
                           className="w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition mb-1"
                           style={
                             selectedCategory === category
                               ? {
-                                  background: "rgba(246,197,93,.15)",
+                                  background: "rgba(142,21,229,.15)",
                                   color: C.heading,
                                   border: `1px solid ${C.gold}66`,
                                 }
@@ -764,7 +723,7 @@ const Training = () => {
                 <div
                   className="rounded-2xl p-4"
                   style={{
-                    background: "rgba(246,197,93,.08)",
+                    background: "rgba(142,21,229,.08)",
                     border: `1px solid ${C.gold}55`,
                   }}
                 >
@@ -786,10 +745,10 @@ const Training = () => {
                       className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition hover:-translate-y-[1px]"
                       style={{
                         background: C.goldGradient,
-                        color: C.mainBg,
+                        color: "#FFFFFF",
                         border: `1px solid ${C.goldHover}`,
                         boxShadow:
-                          "inset 0 1px 1px rgba(255,255,255,.25), 0 6px 18px rgba(246,197,93,.35)",
+                          "inset 0 1px 1px rgba(255,255,255,.25), 0 6px 18px rgba(142,21,229,.35)",
                       }}
                     >
                       <MessageCircle size={16} />
@@ -823,9 +782,9 @@ const Training = () => {
           className="fixed bottom-8 right-8 p-3 rounded-full transition z-50"
           style={{
             background: C.goldGradient,
-            color: C.mainBg,
+            color: "#FFFFFF",
             border: `1px solid ${C.goldHover}`,
-            boxShadow: "0 8px 24px rgba(246,197,93,.45)",
+            boxShadow: "0 8px 24px rgba(142,21,229,.45)",
           }}
         >
           <ChevronUp size={20} />
@@ -836,11 +795,11 @@ const Training = () => {
         .custom-scroll::-webkit-scrollbar { width: 6px; }
         .custom-scroll::-webkit-scrollbar-track { background: transparent; }
         .custom-scroll::-webkit-scrollbar-thumb {
-          background: rgba(246,197,93,.4);
+          background: rgba(142,21,229,.4);
           border-radius: 20px;
         }
         .custom-scroll::-webkit-scrollbar-thumb:hover {
-          background: rgba(246,197,93,.7);
+          background: rgba(142,21,229,.7);
         }
         .custom-scroll { scroll-behavior: smooth; }
         @keyframes ping {
