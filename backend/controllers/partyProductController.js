@@ -29,11 +29,11 @@ const PUBLIC_DIR = path.join(__dirname, "..", "public");
 
 const DEMO_IMAGES = [
   {
-    url: "/demo/image1.png",
+    url: "public/demo/image1.png",
     filename: "image1.png",
   },
   {
-    url: "/demo/image2.png",
+    url: "public/demo/image2.png",
     filename: "image2.png",
   },
 ];
