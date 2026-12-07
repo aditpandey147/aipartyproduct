@@ -40,6 +40,15 @@ const C = {
     "linear-gradient(110deg, #D634EF 0%, #8E15E5 50%, #4D00AF 100%)",
 };
 
+// ================================================================
+// 🎬 VIDEO CONFIG
+// Google Drive file — must be shared as "Anyone with the link can view"
+// Example: https://drive.google.com/file/d/FILE_ID/preview
+// ================================================================
+const VIDEO_URL =
+  import.meta.env.VITE_TRAINING_VIDEO_URL ||
+  "https://drive.google.com/file/d/1dNL9XPfiSur4fdbsicH93Jtw64wt7PSI/preview";
+
 const Training = () => {
   const [expandedFaq, setExpandedFaq] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
@@ -49,196 +58,218 @@ const Training = () => {
   const [thumbnailError, setThumbnailError] = useState(false);
   const faqContainerRef = useRef(null);
 
-  // Demo Video Configuration
-  const VIDEO_ID = import.meta.env.VITE_TRAINING_VIDEO_ID || "YOUR_VIDEO_ID"; // Set your YouTube video ID
-  const videoUrl = "https://drive.google.com/file/d/1dNL9XPfiSur4fdbsicH93Jtw64wt7PSI/preview";
-
   // ================================================================
   // FAQ DATA — AI Party Product Factory
   // ================================================================
   const faqs = [
     {
-      "id": 1,
-      "category": "Getting Started",
-      "question": "What is AI Party Product Factory?",
-      "answer": "AI Party Product Factory is an AI-powered platform for creating digital party invitations, decorations, games, favor products, planning kits, table printables and photo booth kits. Choose a product, customize your details, generate your design and download it.",
-      "icon": "🎉"
+      id: 1,
+      category: "Getting Started",
+      question: "What is AI Party Product Factory?",
+      answer:
+        "AI Party Product Factory is an AI-powered platform for creating digital party invitations, decorations, games, favor products, planning kits, table printables and photo booth kits. Choose a product, customize your details, generate your design and download it.",
+      icon: "🎉",
     },
     {
-      "id": 2,
-      "category": "Getting Started",
-      "question": "How do I create my first party product?",
-      "answer": "Open your Dashboard and click Quick Create, or visit Party Product Studio. Choose a category and product type, complete the customization form, select your design settings and click Generate. Review your result before downloading.",
-      "icon": "🚀"
+      id: 2,
+      category: "Getting Started",
+      question: "How do I create my first party product?",
+      answer:
+        "Open your Dashboard and click Quick Create, or visit Party Product Studio. Choose a category and product type, complete the customization form, select your design settings and click Generate. Review your result before downloading.",
+      icon: "🚀",
     },
     {
-      "id": 3,
-      "category": "Getting Started",
-      "question": "Do I need graphic design experience?",
-      "answer": "No. The platform provides templates and guided customization forms to help beginners create party products. You should always review the finished design before printing or publishing it.",
-      "icon": "🎨"
+      id: 3,
+      category: "Getting Started",
+      question: "Do I need graphic design experience?",
+      answer:
+        "No. The platform provides templates and guided customization forms to help beginners create party products. You should always review the finished design before printing or publishing it.",
+      icon: "🎨",
     },
     {
-      "id": 4,
-      "category": "Getting Started",
-      "question": "How long does AI generation take?",
-      "answer": "Generation time depends on the product, AI service availability and current demand. Keep the generation page open until your result is ready.",
-      "icon": "⏱️"
+      id: 4,
+      category: "Getting Started",
+      question: "How long does AI generation take?",
+      answer:
+        "Generation time depends on the product, AI service availability and current demand. Keep the generation page open until your result is ready.",
+      icon: "⏱️",
     },
     {
-      "id": 5,
-      "category": "Getting Started",
-      "question": "What occasions can I create products for?",
-      "answer": "Create products for birthdays, weddings, baby showers, graduations, Halloween, Thanksgiving, Christmas, New Year, and other celebrations. Available options depend on the selected product type.",
-      "icon": "🎈"
+      id: 5,
+      category: "Getting Started",
+      question: "What occasions can I create products for?",
+      answer:
+        "Create products for birthdays, weddings, baby showers, graduations, Halloween, Thanksgiving, Christmas, New Year, and other celebrations. Available options depend on the selected product type.",
+      icon: "🎈",
     },
     {
-      "id": 6,
-      "category": "Product Creation",
-      "question": "What types of party products can I create?",
-      "answer": "Choose from seven categories: Party Invitations, Party Decorations, Party Games & Activities, Party Favor Products, Party Planning Kits, Party Table Printables and Party Photo Booth Kits.",
-      "icon": "📦"
+      id: 6,
+      category: "Product Creation",
+      question: "What types of party products can I create?",
+      answer:
+        "Choose from seven categories: Party Invitations, Party Decorations, Party Games & Activities, Party Favor Products, Party Planning Kits, Party Table Printables and Party Photo Booth Kits.",
+      icon: "📦",
     },
     {
-      "id": 7,
-      "category": "Product Creation",
-      "question": "How do I customize my design?",
-      "answer": "Select a product in Party Product Studio and enter its details in the customization form. Depending on the product, you can choose design style, colors, dimensions, theme and personalized text.",
-      "icon": "✨"
+      id: 7,
+      category: "Product Creation",
+      question: "How do I customize my design?",
+      answer:
+        "Select a product in Party Product Studio and enter its details in the customization form. Depending on the product, you can choose design style, colors, dimensions, theme and personalized text.",
+      icon: "✨",
     },
     {
-      "id": 8,
-      "category": "Product Creation",
-      "question": "Can I create birthday and wedding invitations?",
-      "answer": "Yes. Select Party Invitations and choose your preferred invitation type. Fill in the event details, select your design settings and generate your invitation.",
-      "icon": "💌"
+      id: 8,
+      category: "Product Creation",
+      question: "Can I create birthday and wedding invitations?",
+      answer:
+        "Yes. Select Party Invitations and choose your preferred invitation type. Fill in the event details, select your design settings and generate your invitation.",
+      icon: "💌",
     },
     {
-      "id": 9,
-      "category": "Product Creation",
-      "question": "Can I create games and wedding checklists?",
-      "answer": "Yes. Explore Party Games & Activities for bingo, trivia and scavenger hunts, or Party Planning Kits for event planning resources and checklists.",
-      "icon": "🎲"
+      id: 9,
+      category: "Product Creation",
+      question: "Can I create games and wedding checklists?",
+      answer:
+        "Yes. Explore Party Games & Activities for bingo, trivia and scavenger hunts, or Party Planning Kits for event planning resources and checklists.",
+      icon: "🎲",
     },
     {
-      "id": 10,
-      "category": "Product Creation",
-      "question": "What download formats are available?",
-      "answer": "Products can be exported as images or PDFs depending on the selected product type. Check the available format in the studio and preview your result before downloading.",
-      "icon": "📄"
+      id: 10,
+      category: "Product Creation",
+      question: "What download formats are available?",
+      answer:
+        "Products can be exported as images or PDFs depending on the selected product type. Check the available format in the studio and preview your result before downloading.",
+      icon: "📄",
     },
     {
-      "id": 11,
-      "category": "Product Creation",
-      "question": "Can I create another version of a product?",
-      "answer": "Yes. Return to the studio, adjust your customization details and generate another version, subject to your available AI credits and plan limits.",
-      "icon": "🔄"
+      id: 11,
+      category: "Product Creation",
+      question: "Can I create another version of a product?",
+      answer:
+        "Yes. Return to the studio, adjust your customization details and generate another version, subject to your available AI credits and plan limits.",
+      icon: "🔄",
     },
     {
-      "id": 12,
-      "category": "Studios & Tools",
-      "question": "How does the Product Ideas Finder work?",
-      "answer": "Enter a topic such as Birthday Party and click Find to explore AI-suggested, market-focused product ideas. These suggestions are not guaranteed sales figures or verified marketplace demand. Click Generate with AI to start creating a suggested product.",
-      "icon": "💡"
+      id: 12,
+      category: "Studios & Tools",
+      question: "How does the Product Ideas Finder work?",
+      answer:
+        "Enter a topic such as Birthday Party and click Find to explore AI-suggested, market-focused product ideas. These suggestions are not guaranteed sales figures or verified marketplace demand. Click Generate with AI to start creating a suggested product.",
+      icon: "💡",
     },
     {
-      "id": 13,
-      "category": "Studios & Tools",
-      "question": "How do I use Trending Templates?",
-      "answer": "Browse the Trending Templates on your Dashboard and select a design you like. Use its available preset details to get started, then customize the product for your occasion.",
-      "icon": "⚡"
+      id: 13,
+      category: "Studios & Tools",
+      question: "How do I use Trending Templates?",
+      answer:
+        "Browse the Trending Templates on your Dashboard and select a design you like. Use its available preset details to get started, then customize the product for your occasion.",
+      icon: "⚡",
     },
     {
-      "id": 14,
-      "category": "Studios & Tools",
-      "question": "What is the Party Kit Builder?",
-      "answer": "Select products you have already created, enter a name for your party kit and click Generate Kit to package the selected files into a downloadable bundle. Access depends on your plan.",
-      "icon": "🎁"
+      id: 14,
+      category: "Studios & Tools",
+      question: "What is the Party Kit Builder?",
+      answer:
+        "Select products you have already created, enter a name for your party kit and click Generate Kit to package the selected files into a downloadable bundle. Access depends on your plan.",
+      icon: "🎁",
     },
     {
-      "id": 15,
-      "category": "Studios & Tools",
-      "question": "What is the AI Sales Kit?",
-      "answer": "The AI Sales Kit helps eligible users prepare product listing titles, descriptions, tags and other selling resources. Review all generated content before using it in your store.",
-      "icon": "🛒"
+      id: 15,
+      category: "Studios & Tools",
+      question: "What is the AI Sales Kit?",
+      answer:
+        "The AI Sales Kit helps eligible users prepare product listing titles, descriptions, tags and other selling resources. Review all generated content before using it in your store.",
+      icon: "🛒",
     },
     {
-      "id": 16,
-      "category": "Studios & Tools",
-      "question": "What is the Publishing Hub?",
-      "answer": "The Publishing Hub provides guidance for preparing and listing digital products on marketplaces such as Etsy, Gumroad and Payhip. You are responsible for creating your listings and following each marketplace’s requirements.",
-      "icon": "🌐"
+      id: 16,
+      category: "Studios & Tools",
+      question: "What is the Publishing Hub?",
+      answer:
+        "The Publishing Hub provides guidance for preparing and listing digital products on marketplaces such as Etsy, Gumroad and Payhip. You are responsible for creating your listings and following each marketplace's requirements.",
+      icon: "🌐",
     },
     {
-      "id": 17,
-      "category": "DFY Party Products",
-      "question": "What are DFY Party Products?",
-      "answer": "Done-for-you party products are pre-designed digital assets available through eligible DFY plans. Download the included resources without generating each design from scratch.",
-      "icon": "📦"
+      id: 17,
+      category: "DFY Party Products",
+      question: "What are DFY Party Products?",
+      answer:
+        "Done-for-you party products are pre-designed digital assets available through eligible DFY plans. Download the included resources without generating each design from scratch.",
+      icon: "📦",
     },
     {
-      "id": 18,
-      "category": "DFY Party Products",
-      "question": "Which categories are included in DFY packs?",
-      "answer": "DFY collections may include invitations, decorations, games, favor products, planning kits, table printables and photo booth kits. Check your purchased pack for its exact contents.",
-      "icon": "📚"
+      id: 18,
+      category: "DFY Party Products",
+      question: "Which categories are included in DFY packs?",
+      answer:
+        "DFY collections may include invitations, decorations, games, favor products, planning kits, table printables and photo booth kits. Check your purchased pack for its exact contents.",
+      icon: "📚",
     },
     {
-      "id": 19,
-      "category": "DFY Party Products",
-      "question": "Can I sell or rebrand DFY products?",
-      "answer": "Your rights depend on the license included with your purchased pack. Review the commercial-use and reseller terms before selling, modifying or redistributing any included assets.",
-      "icon": "💼"
+      id: 19,
+      category: "DFY Party Products",
+      question: "Can I sell or rebrand DFY products?",
+      answer:
+        "Your rights depend on the license included with your purchased pack. Review the commercial-use and reseller terms before selling, modifying or redistributing any included assets.",
+      icon: "💼",
     },
     {
-      "id": 20,
-      "category": "Plans & Pricing",
-      "question": "What plans are available?",
-      "answer": "The Front-End starts at $12. Optional upgrades include Turbo, Unlimited Silver and Gold, Premium Party Design Studio, AI Party Business Studio, AI Party Bundle Empire, Party Creator Lite Max, AI Party Traffic Max, DFY Silver and Gold, Agency and Reseller licenses. Check your upgrade page for current prices and included features.",
-      "icon": "💎"
+      id: 20,
+      category: "Plans & Pricing",
+      question: "What plans are available?",
+      answer:
+        "The Front-End starts at $12. Optional upgrades include Turbo, Unlimited Silver and Gold, Premium Party Design Studio, AI Party Business Studio, AI Party Bundle Empire, Party Creator Lite Max, AI Party Traffic Max, DFY Silver and Gold, Agency and Reseller licenses. Check your upgrade page for current prices and included features.",
+      icon: "💎",
     },
     {
-      "id": 21,
-      "category": "Plans & Pricing",
-      "question": "Can I upgrade my plan later?",
-      "answer": "Visit the available upgrade offers in your account to review additional features and purchase an eligible upgrade. Contact support if your purchased access does not appear.",
-      "icon": "⬆️"
+      id: 21,
+      category: "Plans & Pricing",
+      question: "Can I upgrade my plan later?",
+      answer:
+        "Visit the available upgrade offers in your account to review additional features and purchase an eligible upgrade. Contact support if your purchased access does not appear.",
+      icon: "⬆️",
     },
     {
-      "id": 22,
-      "category": "Plans & Pricing",
-      "question": "Are AI generations unlimited?",
-      "answer": "Generation credits and limits depend on your purchased plan. Unlimited plans are subject to their applicable usage terms. Check your account for available credits and plan details.",
-      "icon": "♾️"
+      id: 22,
+      category: "Plans & Pricing",
+      question: "Are AI generations unlimited?",
+      answer:
+        "Generation credits and limits depend on your purchased plan. Unlimited plans are subject to their applicable usage terms. Check your account for available credits and plan details.",
+      icon: "♾️",
     },
     {
-      "id": 23,
-      "category": "Plans & Pricing",
-      "question": "How do I request a refund?",
-      "answer": "Contact support@albinolabs.com with your purchase email and order ID. Refund eligibility is determined by the terms of your purchased offer and payment platform.",
-      "icon": "💳"
+      id: 23,
+      category: "Plans & Pricing",
+      question: "How do I request a refund?",
+      answer:
+        "Contact support@albinolabs.com with your purchase email and order ID. Refund eligibility is determined by the terms of your purchased offer and payment platform.",
+      icon: "💳",
     },
     {
-      "id": 24,
-      "category": "General",
-      "question": "Can I sell my generated products online?",
-      "answer": "You can prepare eligible generated products for sale on Etsy, Gumroad, Payhip and other platforms, subject to your commercial-use license, marketplace policies and third-party intellectual property rights. Sales are not guaranteed.",
-      "icon": "🛍️"
+      id: 24,
+      category: "General",
+      question: "Can I sell my generated products online?",
+      answer:
+        "You can prepare eligible generated products for sale on Etsy, Gumroad, Payhip and other platforms, subject to your commercial-use license, marketplace policies and third-party intellectual property rights. Sales are not guaranteed.",
+      icon: "🛍️",
     },
     {
-      "id": 25,
-      "category": "General",
-      "question": "How do I contact support?",
-      "answer": "Visit the Support page in your dashboard or email support@albinolabs.com. Include your purchase email and a clear description of the issue. Never share your password.",
-      "icon": "📧"
+      id: 25,
+      category: "General",
+      question: "How do I contact support?",
+      answer:
+        "Visit the Support page in your dashboard or email support@albinolabs.com. Include your purchase email and a clear description of the issue. Never share your password.",
+      icon: "📧",
     },
     {
-      "id": 26,
-      "category": "General",
-      "question": "How do I change or reset my password?",
-      "answer": "Use the password change option in your account settings if available, or follow the password reset option on the login page. Contact support if you cannot access your account.",
-      "icon": "🔐"
-    }
+      id: 26,
+      category: "General",
+      question: "How do I change or reset my password?",
+      answer:
+        "Use the password change option in your account settings if available, or follow the password reset option on the login page. Contact support if you cannot access your account.",
+      icon: "🔐",
+    },
   ];
 
   const categories = ["all", ...new Set(faqs.map((faq) => faq.category))];
@@ -272,17 +303,15 @@ const Training = () => {
   }, []);
 
   const toggleFaq = (id) => setExpandedFaq(expandedFaq === id ? null : id);
-  const scrollToTop = () => faqContainerRef.current?.scrollTo({ top: 0, behavior: "smooth" });
-  const handlePlayVideo = () => {
-    if (VIDEO_ID === "YOUR_VIDEO_ID") return;
-    setIsVideoPlaying(true);
-  };
+
+  const scrollToTop = () =>
+    faqContainerRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+
+  // ✅ FIX: always allow play (no VIDEO_ID guard)
+  const handlePlayVideo = () => setIsVideoPlaying(true);
 
   return (
-    <div
-      className="flex h-screen"
-      style={{ background: C.mainBg }}
-    >
+    <div className="flex h-screen" style={{ background: C.mainBg }}>
       <Sidebar />
       <div className="flex-1 ml-0 md:ml-[18rem] flex flex-col overflow-hidden">
         <Navbar />
@@ -362,6 +391,7 @@ const Training = () => {
 
                           <button
                             onClick={handlePlayVideo}
+                            aria-label="Play demo video"
                             className="absolute inset-0 flex items-center justify-center cursor-pointer group"
                           >
                             <div className="relative">
@@ -391,24 +421,27 @@ const Training = () => {
                             </div>
                           </button>
 
-                          <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent">
+                          <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-none">
                             <p
                               className="font-semibold text-sm flex items-center gap-2"
                               style={{ color: "#FFFFFF" }}
                             >
-                              <PlayCircle size={16} style={{ color: "#E8B5FF" }} />
+                              <PlayCircle
+                                size={16}
+                                style={{ color: "#E8B5FF" }}
+                              />
                               Watch Demo Video
                             </p>
                             <p
                               className="text-xs"
                               style={{ color: "#E9DDF8" }}
                             >
-                              {VIDEO_ID === "YOUR_VIDEO_ID" ? "Demo video coming soon" : "Click play to watch the demo"}
+                              Click play to start the walkthrough
                             </p>
                           </div>
 
                           <div
-                            className="absolute top-4 right-4 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-2"
+                            className="absolute top-4 right-4 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-2 pointer-events-none"
                             style={{
                               background: "rgba(40,12,65,.75)",
                               backdropFilter: "blur(6px)",
@@ -422,10 +455,10 @@ const Training = () => {
                         </>
                       ) : (
                         <iframe
-                          src={`${videoUrl}?autoplay=1&rel=0&modestbranding=1&showinfo=0`}
+                          src={VIDEO_URL}
                           title="Demo Video"
                           className="absolute inset-0 w-full h-full"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
                           allowFullScreen
                           frameBorder="0"
                         ></iframe>
