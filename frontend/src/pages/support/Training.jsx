@@ -51,7 +51,7 @@ const Training = () => {
 
   // Demo Video Configuration
   const VIDEO_ID = import.meta.env.VITE_TRAINING_VIDEO_ID || "YOUR_VIDEO_ID"; // Set your YouTube video ID
-  const videoUrl = `https://www.youtube.com/embed/${VIDEO_ID}`;
+  const videoUrl = "https://drive.google.com/file/d/1dNL9XPfiSur4fdbsicH93Jtw64wt7PSI/preview";
 
   // ================================================================
   // FAQ DATA — AI Party Product Factory
