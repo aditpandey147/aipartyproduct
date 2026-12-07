@@ -12,44 +12,37 @@ import {
   Shield,
   Copy,
   ExternalLink,
-  Headphones,
   Clock,
   ArrowRight,
   MessageCircle,
   ChevronDown,
-  CreditCard,
-  FileText,
-  Globe,
   BookOpen,
-  CheckCircle,
   Sparkles,
-  Mic2,
-  Radio,
   Palette,
   TrendingUp,
-  Film,
-  Infinity as InfinityIcon,
-  Crown,
+  Package,
   Building2,
+  Wand2,
+  Rocket,
 } from "lucide-react";
 
 // ================================================================
-// 🎨 THEME — updated to match your app
+// 🎨 THEME
 // ================================================================
 const C = {
   mainBg: "#faf9ff",
   card: "rgba(255,255,255,.76)",
   cardSecondary: "#ffffff",
   input: "#ffffff",
-  gold: "#8200ff",              // primary purple (was gold)
+  gold: "#8200ff",
   goldHover: "#8e15e5",
-  darkGold: "#4e118c",          // deep purple (was dark gold)
-  cyan: "#ec4899",              // pink accent (was cyan)
-  heading: "#151032",           // dark text
-  secondary: "#62558f",         // muted purple
-  muted: "#8b7fb3",             // lighter muted
-  border: "#e0d8ff",            // lavender border
-  rose: "#ec4899",              // pink
+  darkGold: "#4e118c",
+  cyan: "#ec4899",
+  heading: "#151032",
+  secondary: "#62558f",
+  muted: "#8b7fb3",
+  border: "#e0d8ff",
+  rose: "#ec4899",
   goldGradient:
     "linear-gradient(110deg,#d634ef 0%,#8e15e5 50%,#4d00af 100%)",
   textLink: "#8500f8",
@@ -67,7 +60,8 @@ const Support = () => {
   const [activeTab, setActiveTab] = useState("credentials");
 
   const APP_URL =
-    import.meta.env.VITE_APP_URL || "https://aipartyproduct.albinolabs.com/login";
+    import.meta.env.VITE_APP_URL ||
+    "https://aipartyproduct.albinolabs.com/login";
   const SUPPORT_DESK_URL = "https://supportalbinolabs.tawk.help/";
 
   const userCredentials = {
@@ -89,27 +83,30 @@ const Support = () => {
       });
   };
 
+  // ================================================================
+  // FAQ — AI Party Product Factory
+  // ================================================================
   const loginFaqs = [
     {
       id: 1,
       question: "What is my login email?",
       answer:
-        "Your login email is the email address you used to purchase PodcastAI. This is the email where you received your purchase confirmation and login credentials.",
+        "Your login email is the email address you used to purchase AI Party Product Factory. This is the email where you received your purchase confirmation and login credentials.",
       icon: "📧",
     },
     {
       id: 2,
       question: "What is my default password?",
       answer:
-        "Your default password is exactly the same as your purchase email. For example, if you purchased with 'john@example.com', your default password is also 'john@example.com'. We recommend changing this after your first login for security.",
+        "Your default password is exactly the same as your purchase email. For example, if you purchased with 'john@example.com', your default password is also 'john@example.com'. We strongly recommend changing this after your first login.",
       icon: "🔑",
     },
     {
       id: 3,
       question: "How do I login to my account?",
       answer:
-        "1. Go to podcastai.albinolabs.com\n2. Enter your purchase email as your login email\n3. Enter your purchase email as your password (same as login email)\n4. Click 'Login' to access your dashboard",
-      icon: "🎙️",
+        "1. Go to aipartyproduct.albinolabs.com\n2. Enter your purchase email as your login email\n3. Enter your purchase email as your password (same as login email)\n4. Click 'Login' to access your dashboard",
+      icon: "🎉",
     },
     {
       id: 4,
@@ -122,29 +119,141 @@ const Support = () => {
       id: 5,
       question: "Can I change my password?",
       answer:
-        "Yes! Once logged in, go to Settings > Security > Change Password. Enter your current password and your new password. Make sure to save your new password in a safe place.",
+        "Yes! Once logged in, go to Settings → Security → Change Password. Enter your current password and your new password. Save your new password in a safe place.",
       icon: "🔐",
     },
     {
       id: 6,
       question: "Why is my password the same as my email?",
       answer:
-        "For security and convenience, we automatically set your password to match your purchase email. This ensures you can login immediately after purchase. You can change this anytime from your settings.",
+        "For security and convenience, we automatically set your password to match your purchase email. This ensures you can login immediately after purchase. You can change this anytime from Settings.",
       icon: "💡",
     },
     {
       id: 7,
-      question: "How do I add team members to my Agency plan?",
+      question: "How do I create my first party product?",
       answer:
-        "If you have the Agency plan, go to the Agency page in the sidebar. Click 'Add Member' and enter their name, email, and a password. They'll instantly get access to your subscription — no separate billing required.",
-      icon: "🏢",
+        "Go to Dashboard → click 'Party Product Studio' → pick a category (Invitations, Decorations, Games, Favors, Planners, Table Printables, Photo Booth Kits) → choose a product type → pick a design style → fill in your details → click 'Generate'. Your design is ready in under a minute and saved to My Creations.",
+      icon: "🎨",
     },
     {
       id: 8,
+      question: "How long does a party product take to generate?",
+      answer:
+        "Most designs are generated in 30-60 seconds. If you choose PDF export, add about 10 extra seconds. You can generate multiple products at the same time — each runs independently and appears in My Creations as soon as it's ready.",
+      icon: "⏱️",
+    },
+    {
+      id: 9,
+      question: "How do I download my party product?",
+      answer:
+        "Open My Creations, click any product to preview it, then click 'Download Image' for the high-resolution PNG or 'Download PDF' for the print-ready PDF kit. Files download instantly and stay available in your library whenever you log in.",
+      icon: "📥",
+    },
+    {
+      id: 10,
+      question: "Are my products print-ready?",
+      answer:
+        "Yes — every product is generated at high resolution suitable for home or professional printing. For best results, print on the paper type recommended for your product: cardstock for invitations, matte paper for signs, sticker paper for toppers, etc.",
+      icon: "🖨️",
+    },
+    {
+      id: 11,
+      question: "What design styles can I choose?",
+      answer:
+        "Choose from 8 styles: Modern, Luxury, Minimal, Boho, Watercolor, Kids, Vintage, and Elegant. Each style has its own curated typography, color palette, and illustration direction, so every output looks professionally designed.",
+      icon: "🎨",
+    },
+    {
+      id: 12,
+      question: "What is the Design Studio?",
+      answer:
+        "Design Studio unlocks premium design features, advanced styles, and higher-resolution outputs. It's included with the Premium Party Design Studio OTO — perfect for creating client-ready branded products.",
+      icon: "✨",
+    },
+    {
+      id: 13,
+      question: "What is the Business Studio?",
+      answer:
+        "Business Studio is built for party planners, Etsy sellers, and event businesses. Generate product lines, create branded collections, and access commercial-use rights on all outputs. Available in Silver and Gold tiers with different feature sets.",
+      icon: "💼",
+    },
+    {
+      id: 14,
+      question: "What are DFY Party Packs?",
+      answer:
+        "DFY (Done-For-You) Party Packs are pre-built, ready-to-print complete kits — invitations, decorations, games, favor tags, and host guides. No AI generation needed: download, print, and party instantly. Silver unlocks a starter collection; Gold unlocks the full library plus monthly new releases.",
+      icon: "📦",
+    },
+    {
+      id: 15,
+      question: "Can I sell or resell DFY Party Packs?",
+      answer:
+        "Yes — DFY packs come with commercial-use rights. With the Reseller License you can rebrand and resell them under your own business. Perfect for party planners, event hosts, and digital product sellers.",
+      icon: "💼",
+    },
+    {
+      id: 16,
+      question: "What is the Traffic Machine?",
+      answer:
+        "Traffic Machine is our marketing toolkit for party-product sellers. Generate platform-optimized copy for Etsy, Gumroad, Pinterest, TikTok, Instagram, Facebook, and more — titles, descriptions, tags, hashtags, and pricing. Available in Lite and Max tiers.",
+      icon: "🚀",
+    },
+    {
+      id: 17,
+      question: "How do I add team members to my Agency plan?",
+      answer:
+        "If you have the Agency License (OTO 11), open the Agency page from your sidebar. Click 'Add Member' and enter their name, email, and a password. They'll instantly get access to your subscription — no separate billing required.",
+      icon: "🏢",
+    },
+    {
+      id: 18,
       question: "I'm having trouble logging in. What should I do?",
       answer:
-        "If you're having trouble logging in, try these steps:\n1. Make sure you're using the correct email (the one you purchased with)\n2. Your password is the same as your email (case sensitive)\n3. Clear your browser cache and cookies\n4. Try a different browser or device\n5. If still having issues, contact our support team via Support Ticket or email.",
+        "Try these steps:\n1. Make sure you're using the correct purchase email\n2. Your password is the same as your email (case sensitive)\n3. Clear your browser cache and cookies\n4. Try a different browser or device\n5. If still stuck, open a support ticket or email support@aipartyproduct.live",
       icon: "🆘",
+    },
+    {
+      id: 19,
+      question: "What payment methods do you accept?",
+      answer:
+        "We accept all major credit cards (Visa, Mastercard, American Express), PayPal, and bank transfers via our payment partner LaunchPad.",
+      icon: "💳",
+    },
+    {
+      id: 20,
+      question: "Do you offer refunds?",
+      answer:
+        "Yes — we offer a 30-day money-back guarantee. If you're not satisfied for any reason, contact our support team within 30 days of purchase for a full refund.",
+      icon: "✅",
+    },
+    {
+      id: 21,
+      question: "Can I create unlimited products?",
+      answer:
+        "With the Party Creator Unlimited Silver and Gold plans, yes — unlimited product generation, unlimited downloads, and unlimited exports. Lower plans have reasonable monthly limits that reset each billing cycle.",
+      icon: "♾️",
+    },
+    {
+      id: 22,
+      question: "How do I upgrade my plan?",
+      answer:
+        "Upgrades are instant. Visit the Upgrades page from your sidebar, choose the higher tier, and complete checkout. Every new feature unlocks immediately — all your existing products and creations stay exactly where they are.",
+      icon: "⬆️",
+    },
+    {
+      id: 23,
+      question: "Can I use the products commercially?",
+      answer:
+        "Yes — with the Business Studio, Bundle Empire, DFY Party Product, or Reseller License, you get full commercial-use rights. You can sell the products you generate on Etsy, Gumroad, your own store, or anywhere else.",
+      icon: "💼",
+    },
+    {
+      id: 24,
+      question: "How do I contact support?",
+      answer:
+        "Open a support ticket from the Support page in your dashboard, or email support@aipartyproduct.live. Our team replies within 24-48 hours. For urgent issues, live chat is the fastest path.",
+      icon: "📧",
     },
   ];
 
@@ -163,6 +272,42 @@ const Support = () => {
       faq.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
       faq.answer.toLowerCase().includes(searchQuery.toLowerCase())
   );
+
+  // ================================================================
+  // Help Topics — party-product focused
+  // ================================================================
+  const helpTopics = [
+    {
+      icon: Sparkles,
+      title: "Party Product Studio",
+      desc: "Generate complete print-ready party products with AI",
+    },
+    {
+      icon: Palette,
+      title: "Design Studio",
+      desc: "Premium styles, advanced design features, and branding",
+    },
+    {
+      icon: TrendingUp,
+      title: "Business Studio",
+      desc: "Sell products commercially with Silver or Gold access",
+    },
+    {
+      icon: Package,
+      title: "DFY Party Packs",
+      desc: "Ready-to-print party kits — download and party instantly",
+    },
+    {
+      icon: Rocket,
+      title: "Traffic Machine",
+      desc: "Generate platform-optimized marketing copy for sellers",
+    },
+    {
+      icon: Building2,
+      title: "Agency Management",
+      desc: "Add team members and share your subscription",
+    },
+  ];
 
   return (
     <div className="flex min-h-screen" style={{ background: C.mainBg }}>
@@ -196,7 +341,6 @@ const Support = () => {
 
               <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
                 <div className="flex-1 text-center md:text-left">
-                  {/* Badge */}
                   <div
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-6"
                     style={{
@@ -240,7 +384,6 @@ const Support = () => {
                     support team.
                   </p>
 
-                  {/* Search */}
                   <div className="max-w-xl mt-6">
                     <div
                       className="relative rounded-2xl"
@@ -275,7 +418,6 @@ const Support = () => {
                   </div>
                 </div>
 
-                {/* Stats */}
                 <div className="flex flex-wrap justify-center md:justify-end gap-4">
                   {[
                     { value: "24/7", label: "Support Available" },
@@ -312,7 +454,7 @@ const Support = () => {
 
             {/* ===== TWO COLUMN LAYOUT ===== */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {/* ===== LEFT COLUMN - Tabs ===== */}
+              {/* LEFT */}
               <div className="lg:col-span-1">
                 <div
                   className="rounded-2xl p-4 sticky top-4"
@@ -346,9 +488,7 @@ const Support = () => {
                                   boxShadow:
                                     "inset 0 1px 1px rgba(255,255,255,.25), 0 8px 24px rgba(130,0,255,.35)",
                                 }
-                              : {
-                                  color: C.secondary,
-                                }
+                              : { color: C.secondary }
                           }
                           onMouseEnter={(e) => {
                             if (!isActive) {
@@ -393,7 +533,6 @@ const Support = () => {
                     })}
                   </div>
 
-                  {/* Quick Contact */}
                   <div
                     className="mt-6 pt-6"
                     style={{ borderTop: `1px solid ${C.border}` }}
@@ -425,7 +564,6 @@ const Support = () => {
                     </a>
                   </div>
 
-                  {/* Support Hours */}
                   <div
                     className="mt-4 p-4 rounded-xl"
                     style={{
@@ -459,7 +597,7 @@ const Support = () => {
                 </div>
               </div>
 
-              {/* ===== RIGHT COLUMN - Content ===== */}
+              {/* RIGHT */}
               <div className="lg:col-span-2">
                 <div
                   className="rounded-2xl overflow-hidden"
@@ -469,7 +607,7 @@ const Support = () => {
                     boxShadow: "0 4px 20px rgba(80,40,160,.06)",
                   }}
                 >
-                  {/* ===== CREDENTIALS TAB ===== */}
+                  {/* CREDENTIALS TAB */}
                   {activeTab === "credentials" && (
                     <div>
                       <div
@@ -502,7 +640,6 @@ const Support = () => {
 
                       <div className="p-6">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                          {/* Email */}
                           <div
                             className="rounded-xl p-5 transition"
                             style={{
@@ -556,7 +693,6 @@ const Support = () => {
                             </div>
                           </div>
 
-                          {/* Password */}
                           <div
                             className="rounded-xl p-5 transition"
                             style={{
@@ -612,7 +748,6 @@ const Support = () => {
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                          {/* How to Login */}
                           <div
                             className="rounded-xl p-5"
                             style={{
@@ -662,7 +797,6 @@ const Support = () => {
                             </div>
                           </div>
 
-                          {/* Security Tip */}
                           <div
                             className="rounded-xl p-5"
                             style={{
@@ -706,7 +840,7 @@ const Support = () => {
                     </div>
                   )}
 
-                  {/* ===== FAQ TAB ===== */}
+                  {/* FAQ TAB */}
                   {activeTab === "faq" && (
                     <div>
                       <div
@@ -731,7 +865,7 @@ const Support = () => {
                               className="text-sm"
                               style={{ color: "#fff", opacity: 0.85 }}
                             >
-                              Common questions about logging into your account
+                              Common questions about your account and products
                             </p>
                           </div>
                         </div>
@@ -826,7 +960,7 @@ const Support = () => {
                     </div>
                   )}
 
-                  {/* ===== HELP TOPICS TAB ===== */}
+                  {/* HELP TOPICS TAB */}
                   {activeTab === "help" && (
                     <div>
                       <div
@@ -859,38 +993,7 @@ const Support = () => {
 
                       <div className="p-6">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                          {[
-                            {
-                              icon: Mic2,
-                              title: "Podcast Creation",
-                              desc: "Create stunning AI-powered podcast videos",
-                            },
-                            {
-                              icon: Sparkles,
-                              title: "AI Dialogue",
-                              desc: "Generate natural host & guest dialogues",
-                            },
-                            {
-                              icon: Palette,
-                              title: "Branding Suite",
-                              desc: "Build a complete brand identity with AI",
-                            },
-                            {
-                              icon: TrendingUp,
-                              title: "Growth Studio",
-                              desc: "Grow your podcast with AI insights",
-                            },
-                            {
-                              icon: Film,
-                              title: "Viral Shorts AI",
-                              desc: "Turn episodes into viral short clips",
-                            },
-                            {
-                              icon: Building2,
-                              title: "Agency Management",
-                              desc: "Add team members and share your plan",
-                            },
-                          ].map((topic, i) => {
+                          {helpTopics.map((topic, i) => {
                             const Icon = topic.icon;
                             return (
                               <div
@@ -952,7 +1055,7 @@ const Support = () => {
                   )}
                 </div>
 
-                {/* ===== CTA ===== */}
+                {/* CTA */}
                 <div
                   className="mt-6 relative overflow-hidden rounded-2xl p-8 text-center"
                   style={{
