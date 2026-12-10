@@ -66,6 +66,16 @@ const THEME = {
 };
 
 // ================================================================
+// EXTERNAL URL HELPER
+// ================================================================
+
+const UPGRADES_URL = "https://www.aipartyproduct.live/upgrades";
+
+const openUpgrades = () => {
+  window.open(UPGRADES_URL, "_blank", "noopener,noreferrer");
+};
+
+// ================================================================
 // PLAN META
 // Match these IDs with your MongoDB plans collection.
 // ================================================================
@@ -826,7 +836,7 @@ const Subscription = () => {
                 </p>
 
                 <button
-                  onClick={() => navigate("https://www.aipartyproduct.live/upgrades")}
+                  onClick={openUpgrades}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white transition-all hover:-translate-y-0.5 hover:brightness-110"
                   style={{
                     background: THEME.gradient,
@@ -889,7 +899,7 @@ const Subscription = () => {
                   </button>
 
                   <button
-                    onClick={() => navigate("https://www.aipartyproduct.live/upgrades")}
+                    onClick={openUpgrades}
                     className="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-xl transition-all hover:border-purple-400"
                     style={{
                       background: THEME.panel,
@@ -1490,7 +1500,7 @@ const Subscription = () => {
                   </div>
 
                   <button
-                    onClick={() => navigate("https://www.aipartyproduct.live/upgrades")}
+                    onClick={openUpgrades}
 
                     className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white whitespace-nowrap transition-all hover:-translate-y-0.5 hover:brightness-110"
 
